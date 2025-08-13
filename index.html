@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sip & Relax Cafe</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --red:#e11c24;          /* navbar + accents */
+      --red-dark:#c11219;
+      --text:#1f1f1f;
+      --muted:#6b7280;
+      --bg:#ffffff;
+      --card:#f5f6f7;
+      --ring: rgba(225,28,36,.25);
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+    /* Navbar */
+    .navbar{
+      position:sticky;top:0;z-index:50;
+      background:var(--red);
+      box-shadow:0 4px 20px rgba(0,0,0,.08);
+    }
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{font-weight:800;color:#fff;font-size:1.125rem;letter-spacing:.2px}
+    .nav-links{display:flex;gap:28px;list-style:none}
+    .nav-links a{color:#fff;opacity:.95;font-weight:600}
+    .nav-links a:hover{opacity:1;text-decoration:underline}
+    .menu-btn{display:none;color:#fff;font-size:26px;cursor:pointer}
+
+    /* Hero */
+    .hero{
+      min-height:100vh;display:grid;place-items:center;position:relative;isolation:isolate;
+      background: url('https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+    }
+    .hero::after{
+      content:"";position:absolute;inset:0;background:linear-gradient( to bottom, rgba(0,0,0,.45), rgba(0,0,0,.35), rgba(0,0,0,.45) );
+      z-index:-1;
+    }
+    .hero-inner{color:#fff;text-align:center;padding:120px 20px 80px}
+    .hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;font-weight:800;margin-bottom:12px}
+    .hero p{font-size:clamp(1rem,2.2vw,1.25rem);opacity:.95;max-width:760px;margin:0 auto 28px}
+    .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .btn{
+      display:inline-block;padding:12px 18px;border-radius:999px;font-weight:700;border:2px solid transparent;
+      transition:.2s transform,.2s box-shadow,.2s background;
+      box-shadow:var(--shadow)
+    }
+    .btn-red{background:#fff;color:var(--red);border-color:#fff}
+    .btn-red:hover{transform:translateY(-2px)}
+    .btn-outline{background:transparent;color:#fff;border-color:#fff}
+    .btn-outline:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+
+    /* Sections */
+    section{padding:80px 0}
+    .section-title{font-size:2rem;font-weight:800;margin-bottom:10px}
+    .section-lead{color:var(--muted);margin-bottom:26px}
+
+    /* About */
+    .about{
+      display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;
+    }
+    .about-card{
+      border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    }
+    .about-points{display:grid;gap:10px;margin-top:16px;color:var(--muted)}
+    .pill{display:inline-block;background:var(--card);padding:8px 12px;border-radius:999px;margin:6px 6px 0 0}
+
+    /* Products / Services */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{
+      background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+      transition:.2s transform;
+    }
+    .card:hover{transform:translateY(-3px)}
+    .card-body{padding:16px}
+    .price{font-weight:800;margin:6px 0}
+    .tag{font-size:.8rem;color:var(--muted)}
+    .btn-small{padding:9px 14px;font-size:.9rem}
+
+    /* Booking */
+    .form{
+      background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow);
+      display:grid;gap:12px
+    }
+    .input, textarea{
+      width:100%;border:1.6px solid #e5e7eb;border-radius:12px;padding:12px 14px;font:inherit;
+      outline:none;transition:border .15s, box-shadow .15s;background:#fff;
+    }
+    .input:focus, textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px var(--ring)}
+    textarea{min-height:120px;resize:vertical}
+
+    /* Reviews */
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .review{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+    .review .name{font-weight:800;margin-top:8px}
+
+    /* Newsletter */
+    .subscribe{display:flex;gap:10px;flex-wrap:wrap}
+    .subscribe .input{flex:1;min-width:220px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+    /* Footer */
+    footer{
+      background:#0f172a;color:#e5e7eb;padding:26px 0;margin-top:40px
+    }
+    footer p{opacity:.9}
+    footer strong{color:#fff}
+
+    /* Fade-in on scroll */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .about{grid-template-columns:1fr;gap:20px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .reviews{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 720px){
+      .nav-links{display:none;position:absolute;left:0;right:0;top:64px;background:var(--red);padding:14px 20px}
+      .nav-links.open{display:flex;flex-direction:column;gap:16px}
+      .menu-btn{display:block}
+      .grid{grid-template-columns:1fr}
+      .reviews{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <div class="brand">Sip & Relax Cafe</div>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#products">Products/Services</a></li>
+          <li><a href="#booking">Booking</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-inner reveal">
+      <h1>Sip. Relax. Repeat.</h1>
+      <p>Freshly roasted beans, crafted with love. Come unwind with the city’s smoothest brews.</p>
+      <div class="actions">
+        <a href="#products" class="btn btn-red">Explore Menu</a>
+        <a href="#booking" class="btn btn-outline">Book a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title reveal">About Us</h2>
+      <p class="section-lead reveal">We’re a neighborhood coffee spot serving rich espresso, silky lattes, and pastries baked fresh every morning.</p>
+
+      <div class="about">
+        <div class="about-card reveal">
+          <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=1600&auto=format&fit=crop" alt="Coffee art" />
+        </div>
+        <div class="reveal">
+          <h3 style="font-weight:800;margin-bottom:10px">Our Promise</h3>
+          <p>Quality beans, precise extraction, and a cozy space made for conversations that matter. Whether you’re grabbing a quick espresso or camping with your laptop, we’ve got your vibe.</p>
+          <div class="about-points">
+            <span class="pill">Single-origin beans</span>
+            <span class="pill">Skilled baristas</span>
+            <span class="pill">Quiet workspace</span>
+            <span class="pill">Pastries & sandwiches</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products / Services -->
+  <section id="products">
+    <div class="container">
+      <h2 class="section-title reveal">Products & Services</h2>
+      <p class="section-lead reveal">Signature drinks and light bites. Order at the counter or call <strong>0718792118</strong>.</p>
+
+      <div class="grid">
+        <!-- Card 1 -->
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" alt="Classic Latte">
+          <div class="card-body">
+            <h3>Classic Latte</h3>
+            <div class="price">KSh 250</div>
+            <div class="tag">12oz • whole/almond/oat</div>
+            <a href="#contact" class="btn btn-red btn-small" aria-label="Order Classic Latte">Order</a>
+          </div>
+        </article>
+        <!-- Card 2 -->
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" alt="Cappuccino" >
+          <div class="card-body">
+            <h3>Cappuccino</h3>
+            <div class="price">KSh 270</div>
+            <div class="tag">Double shot • creamy foam</div>
+            <a href="#contact" class="btn btn-red btn-small">Order</a>
+          </div>
+        </article>
+        <!-- Card 3 -->
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="Dark Mocha">
+          <div class="card-body">
+            <h3>Dark Mocha</h3>
+            <div class="price">KSh 300</div>
+            <div class="tag">Cocoa • espresso • milk</div>
+            <a href="#contact" class="btn btn-red btn-small">Order</a>
+          </div>
+        </article>
+        <!-- Card 4 -->
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=1200&auto=format&fit=crop" alt="Cold brew">
+          <div class="card-body">
+            <h3>Cold Brew</h3>
+            <div class="price">KSh 280</div>
+            <div class="tag">18-hour steep • bold</div>
+            <a href="#contact" class="btn btn-red btn-small">Order</a>
+          </div>
+        </article>
+        <!-- Card 5 -->
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=1200&auto=format&fit=crop" alt="Croissant">
+          <div class="card-body">
+            <h3>Butter Croissant</h3>
+            <div class="price">KSh 180</div>
+            <div class="tag">Baked fresh daily</div>
+            <a href="#contact" class="btn btn-red btn-small">Order</a>
+          </div>
+        </article>
+        <!-- Card 6 -->
+        <article class="card reveal">
+          <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=1200&auto=format&fit=crop" alt="Sandwich">
+          <div class="card-body">
+            <h3>Chicken Panini</h3>
+            <div class="price">KSh 420</div>
+            <div class="tag">Grilled • melty cheese</div>
+            <a href="#contact" class="btn btn-red btn-small">Order</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking">
+    <div class="container">
+      <h2 class="section-title reveal">Book a Table</h2>
+      <p class="section-lead reveal">Reserve your cozy corner. We’ll confirm via phone.</p>
+
+      <form class="form reveal" id="bookingForm">
+        <input class="input" type="text" name="name" placeholder="Your Name" required />
+        <input class="input" type="tel" name="phone" placeholder="Phone (e.g. 0718792118)" required />
+        <input class="input" type="number" name="guests" placeholder="Number of Guests" min="1" max="12" required />
+        <input class="input" type="datetime-local" name="time" required />
+        <textarea class="input" name="notes" placeholder="Notes (optional)"></textarea>
+        <button class="btn btn-red" type="submit">Confirm Booking</button>
+        <p id="bookingMsg" style="display:none;color:var(--red);font-weight:700;">Thanks! We’ll call to confirm.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews">
+    <div class="container">
+      <h2 class="section-title reveal">Customer Reviews</h2>
+      <p class="section-lead reveal">What our guests say.</p>
+
+      <div class="reviews" id="reviewsList">
+        <div class="review reveal">
+          <p>“Coziest cafe around. Latte art on point.”</p>
+          <div class="name">— Amina K.</div>
+        </div>
+        <div class="review reveal">
+          <p>“Great Wi-Fi and playlists. My remote office now.”</p>
+          <div class="name">— Brian O.</div>
+        </div>
+        <div class="review reveal">
+          <p>“Cold brew is crazy smooth. Highly recommend.”</p>
+          <div class="name">— Sheila M.</div>
+        </div>
+      </div>
+
+      <form class="form reveal" id="reviewForm" style="margin-top:22px">
+        <input class="input" name="rname" placeholder="Your Name" required />
+        <textarea class="input" name="rtext" placeholder="Write your review..." required></textarea>
+        <button class="btn btn-red" type="submit">Post Review</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section id="newsletter">
+    <div class="container">
+      <h2 class="section-title reveal">Newsletter</h2>
+      <p class="section-lead reveal">Be first to know about seasonal beans and offers.</p>
+
+      <form class="subscribe reveal" id="newsForm">
+        <input class="input" type="email" placeholder="your@email.com" required />
+        <button class="btn btn-red" type="submit">Subscribe</button>
+        <p id="newsMsg" style="display:none;color:var(--red);font-weight:700">Subscribed! Welcome ☕</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title reveal">Contact</h2>
+      <p class="section-lead reveal">Call <strong>0718792118</strong> or drop a message below.</p>
+
+      <div class="contact-grid">
+        <form class="form reveal" id="contactForm">
+          <input class="input" type="text" name="cname" placeholder="Your Name" required />
+          <input class="input" type="email" name="cemail" placeholder="Email" required />
+          <textarea class="input" name="cmsg" placeholder="Message" required></textarea>
+          <button class="btn btn-red" type="submit">Send Message</button>
+          <p id="contactMsg" style="display:none;color:var(--red);font-weight:700">Message sent! We’ll reply soon.</p>
+        </form>
+
+        <div class="reveal" style="display:grid;gap:10px">
+          <img src="https://images.unsplash.com/photo-1494415859740-21e878dd929d?q=80&w=1500&auto=format&fit=crop" alt="Cafe interior" style="border-radius:var(--radius);box-shadow:var(--shadow)">
+          <div style="background:var(--card);padding:14px;border-radius:var(--radius);box-shadow:var(--shadow)">
+            <div style="font-weight:800">Sip & Relax Cafe</div>
+            <div>Samburu • Macknone Rd</div>
+            <div>Phone: 0718792118</div>
+            <div>Email: hello@siprelax.cafe</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <p>© <script>document.write(new Date().getFullYear())</script> Sip & Relax Cafe. All Rights Reserved.</p>
+      <p>Designed by <strong>Ainy Ali</strong> • Distributed by <strong>Josphat Baraka</strong></p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn?.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    // Smooth reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      })
+    },{threshold:.15});
+    revealEls.forEach(el=>io.observe(el));
+
+    // Lightweight form handlers (no backend)
+    const show = (id)=>{ const el=document.getElementById(id); if(el){ el.style.display='block'; setTimeout(()=>el.style.display='none', 3500); } };
+
+    document.getElementById('bookingForm')?.addEventListener('submit', (e)=>{
+      e.preventDefault(); show('bookingMsg'); e.target.reset();
+    });
+
+    document.getElementById('newsForm')?.addEventListener('submit',(e)=>{
+      e.preventDefault(); show('newsMsg'); e.target.reset();
+    });
+
+    document.getElementById('contactForm')?.addEventListener('submit',(e)=>{
+      e.preventDefault(); show('contactMsg'); e.target.reset();
+    });
+
+    // Reviews: add to list (local only)
+    document.getElementById('reviewForm')?.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const name = e.target.rname.value.trim();
+      const text = e.target.rtext.value.trim();
+      if(!name||!text) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'review reveal show';
+      wrap.innerHTML = `<p>${text.replace(/</g,'&lt;')}</p><div class="name">— ${name.replace(/</g,'&lt;')}</div>`;
+      document.getElementById('reviewsList').prepend(wrap);
+      e.target.reset();
+    });
+
+    // Close mobile menu on nav click
+    [...document.querySelectorAll('.nav-links a')].forEach(a=>{
+      a.addEventListener('click',()=>navLinks.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
